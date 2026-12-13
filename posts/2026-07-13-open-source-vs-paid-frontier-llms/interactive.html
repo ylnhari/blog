@@ -204,10 +204,10 @@
 <div class="wrap">
   <header class="masthead">
     <div>
-      <p class="eyebrow"><span class="pip"></span> Frontier LLMs &middot; September 2026</p>
+      <p class="eyebrow"><span class="pip"></span> Frontier LLMs &middot; December 2026</p>
       <h1>The <span class="em">price</span> of intelligence</h1>
     </div>
-    <p class="lede">The current frontier, plotted by how much a unit of intelligence costs against how capable it is. The horizontal axis is the weighted cost of one Artificial Analysis Intelligence Index task, reasoning tokens included. Artificial Analysis has rebased its leaderboard to v4.3, so this chart has been re-derived on that basis rather than mixing the old August vintage with today's numbers. Hover any point for its exact coordinates; toggle the axis to see what a dollar of task-cost really buys.</p>
+    <p class="lede">The current frontier, plotted by how much a unit of intelligence costs against how capable it is. The horizontal axis is the cost of one Artificial Analysis Intelligence Index task, reasoning tokens included. Hover any point for its exact figures; toggle the axis to see what a dollar of task-cost buys.</p>
   </header>
 
   <div class="panel">
@@ -235,9 +235,9 @@
     </div>
 
     <div class="foot">
-      <p>Vertical: Artificial Analysis Intelligence Index v4.3. Horizontal: weighted cost (USD) per Intelligence Index task, log scale &mdash; lower is better. Scores, evaluation costs and token prices read from Artificial Analysis model pages on 18 Sep 2026. OpenAI token prices were also checked against its current model/pricing documentation.</p>
-      <p>Method: x = each model's published weighted cost per Intelligence Index task. AA's current task mix is not uniform across models, so the page uses the task-cost figure directly rather than forcing every model through one estimated divisor. AA has rebased the Index, so these scores are not comparable with figures quoted in its older launch articles.</p>
-      <p>Not plotted: models outside the current comparison set, and any model for which Artificial Analysis does not publish both an Intelligence Index result and an evaluation cost. The previous MiMo, Qwen and DeepSeek points were not carried forward when the leaderboard rebased to v4.3.</p>
+      <p>Vertical: Artificial Analysis Intelligence Index v5.0.2. Horizontal: cost (USD) per Intelligence Index task, log scale &mdash; lower is better. Scores, task costs and token prices read from Artificial Analysis model pages on 13 Dec 2026.</p>
+      <p>Method: x = each model's published cost per Intelligence Index task, at the reasoning setting Artificial Analysis shows by default. The Index has been rebased since earlier versions of this chart, so these scores are not comparable with older ones.</p>
+      <p>Plotted: the models in Artificial Analysis's default comparison that publish an Index, a task cost and token prices. Muse Wonder Full and K2 Horizon lack a usable figure and are left out, as are superseded models.</p>
       <p class="foot-links">
         <a href="https://artificialanalysis.ai/models">Artificial Analysis model index</a>
         <a href="https://ylnhari.github.io/ai-signal/bench.html">First-hand benchmark results →</a>
@@ -246,8 +246,8 @@
   </div>
 
   <div class="takeaway">
-    <p>The dashed line is the <b>efficient frontier</b> &mdash; the most intelligence available at each cost-per-task in the v4.3 comparison. GPT-5.6 Luna remains the low-cost frontier point; DeepSeek V4.1 Flash and DeepSeek V4 Pro 0813 extend the open-weight side; and Claude Fable 5.1 / GPT-6 Astra now define the high-intelligence end.</p>
-    <p>The old chart's winner claims are intentionally retired. Artificial Analysis's v4.3 rebase changed both the index and the evaluation-cost basis, so the August comparisons are not comparable with this snapshot. The honest current question is not which August point survived, but where the new efficient frontier sits after the rebase.</p>
+    <p>The dashed line is the <b>efficient frontier</b> &mdash; the most intelligence available at each cost-per-task. Five models hold it: Muse Ember 1.1, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.3 Astra and Claude Fable 5.2.</p>
+    <p><b>Claude Fable 5.2</b> has the highest Index (65), one step above GPT-6.3 Astra (64), at about 4.3 times the cost per task ($26.54 against $6.13). <b>Kimi K3.1 Pro</b> is the highest-scoring open-weight model (47, $3.68 a task), while GPT-6.1 Terra scores 51 at $0.96.</p>
   </div>
 </div>
 
@@ -324,85 +324,48 @@ function loopBg() { stepBg(); drawBg(); bgRAF = requestAnimationFrame(loopBg); }
      name = display name used in the on-chart label and hover tooltip
      kind = "paid" (closed/proprietary) or "open" (open-weight) — the only
             thing that drives dot color, glow color, and the tooltip tag
-     idx  = Artificial Analysis Intelligence Index v4.3, read off each model's
-            AA model page on 18 Sep 2026. AA shows these as integers.
-     task = that model's published weighted cost (USD) per AA Intelligence Index
-            task. `cost` is retained as the published total evaluation cost for
-            reference; the current AA task counts are not uniform, so task is
-            stored directly rather than derived with one global divisor.
-     input/output = AA's displayed USD price per 1M input/output tokens, used
-            only in the hover tooltip.
-   `per` (index points per task-$, used by the "Value per $" y-axis mode) is
-   computed automatically right after this array — never set it by hand.
+     idx  = Artificial Analysis Intelligence Index v5.0.2, rounded to a whole
+            number as AA shows it.
+     cost = AA's published "Cost to Run Artificial Analysis Intelligence Index".
+     task = AA's published cost (USD) per Intelligence Index task. Tasks are
+            weighted and not uniform, so never derive it from `cost`.
+     input/output = AA's USD price per 1M input/output tokens (tooltip only).
+   `per` (index points per task-$) is computed below — never set it by hand.
 
-   REFRESHED 18 Sep 2026 — read this before editing:
-   Every x-position is now taken directly from AA's published per-model task
-   evaluation cost. The earlier build mixed two sources: most points came from
-   AA's 17 Jul "Cost per Intelligence Index Task" chart while three later
-   additions were derived from evaluation cost. AA has since rebased the
-   Intelligence Index, so the two vintages were no longer comparable. Deriving
-   cost. The current task mix is not uniform, so do not derive `task` with one
-   global divisor or mix it with a superseded leaderboard vintage.
-
-   REFRESHED AGAIN 18 Aug 2026 — every idx/cost re-read from each model's live
-   AA page (all 24 moved; most idx scores drifted +1 to +3, a routine AA
-   re-score, but DeepSeek V4 Flash, DeepSeek V4 Pro and Qwen3.8-Max show
-   discontinuous cost jumps that look like real checkpoint updates, not
-   re-scoring noise). Two changes to which models are plotted:
-     - Inkling now has a published evaluation cost ($698.28) and moved from
-       the excluded footnote into the array.
-     - Nemotron 3 Ultra no longer appears anywhere in Artificial Analysis's
-       tracked model list (checked their full ~600-model index, not just its
-       old page, which 404s) — dropped rather than carried forward on a stale
-       figure, per the rule below.
-
-   REFRESHED AGAIN 20 Aug 2026 — every existing idx/cost re-read from each
-   model's live AA page in one pass. Only one existing coordinate changed:
-   GLM-5.2's index stayed at 53 but its published evaluation cost rose from
-   $746.82 to $843.44. Two changes to plotted coverage:
-     - Qwen3.8-27B now has a published evaluation cost ($666.92, index 52),
-       so it was added as an open-weight point.
-     - Gemini 3 Pro (index 41) still has no published evaluation cost and
-       remains excluded; it has no honest x-coordinate.
-
-   REFRESHED AGAIN 21 Aug 2026 — every existing idx/cost was re-read from the
-   same live AA pages and remained unchanged. Added each page's displayed
-   input/output price to the hover tooltip; all four numbers now share one
-   source vintage.
-
-   REFRESHED AGAIN 25 Aug 2026 — Hari reported the input/output tooltip
-   numbers looked stale, particularly for OpenAI. Checked all three GPT-5.6
-   tiers against their live AA pages and directly against OpenAI's own
-   pricing page (openai.com/api/pricing): Terra ($2.00/$12.00) and Luna
-   ($0.20/$1.20) matched and were left alone. GPT-5.6 Sol did not — OpenAI
-   cut it on 21 Aug 2026 from $5.00/$30.00 to $4.00/$20.00, a promo through
-   21 Nov 2026 per their pricing page; AA's evaluation cost for Sol fell with
-   it, from $2823.25 to $2015.94 ($1.28 → $0.92/task), while its index held
-   at 61. That price drop moves Sol cheaper than Kimi K3 while still scoring
-   higher, which knocks Kimi K3 off the efficient frontier — see the takeaway
-   prose. This was a targeted 3-model check, not a full 25-model resweep: AA's
-   homepage highlights also surfaced Grok 4.6 and GLM-5.3 as newer than the
-   Grok 4.5 / GLM-5.2 points still plotted here, which the next full refresh
-   should investigate (new version vs. same model re-scored) rather than this
-   pass, which only touched a confirmed pricing error.
-
-   Gemini 3 Pro (index 41) is deliberately absent because AA still reports no
-   evaluation cost. Qwen3.8-Max-Preview (tracked separately on
-   ai-signal/bench.html) has no reachable AA model page under any slug tried
-   and is not the same figure as "Qwen3.8-Max" below. */
+   Read 13 Dec 2026 from each model's own page,
+   artificialanalysis.ai/models/<slug>. Scope: AA's default comparison set,
+   less deprecated models and any without a cost or token price. AA rebases
+   the Index from time to time; when it does, re-read every point, never a
+   few. */
 const MODELS = [
-  // name                         kind      idx  AA eval cost   input/output USD per 1M tokens
-  { name: "Claude Fable 5.1",    kind: "paid", idx: 53, cost: 13128.86, task: 7.629706, input: 10.00, output: 50.00 },
-  { name: "GPT-6 Astra",         kind: "paid", idx: 53, cost: 5324.10, task: 3.257501, input: 10.00, output: 50.00 },
-  { name: "Claude Opus 5",       kind: "paid", idx: 51, cost: 7274.74, task: 5.858396, input: 5.00, output: 25.00 },
-  { name: "Muse Spark 1.3",      kind: "paid", idx: 48, cost: 2000.35, task: 1.604893, input: 1.25, output: 4.25 },
-  { name: "GLM-5.3",              kind: "open", idx: 45, cost: 2503.48, task: 2.005638, input: 1.40, output: 4.40 },
-  { name: "Grok 4.6",             kind: "paid", idx: 44, cost: 2351.83, task: 1.858943, input: 2.00, output: 6.00 },
-  { name: "Kimi K3",              kind: "open", idx: 44, cost: 3658.07, task: 2.000132, input: 0.15, output: 0.47 },
-  { name: "Gemini 3.8 Flash",     kind: "paid", idx: 41, cost: 1622.73, task: 1.242795, input: 0.75, output: 3.75 },
-  { name: "DeepSeek V4.1 Flash",  kind: "open", idx: 40, cost: 476.89, task: 0.265225, input: 0.30, output: 1.20 },
-  { name: "GPT-5.6 Luna",         kind: "paid", idx: 38, cost: 319.93, task: 0.178297, input: 0.20, output: 1.20 },
-  { name: "DeepSeek V4 Pro 0813", kind: "open", idx: 36, cost: 1122.27, task: 0.674022, input: 1.32, output: 3.96 },
+  { name: "Claude Fable 5.2",          kind: "paid", idx: 65, cost: 22191.42, task: 26.538558, input: 8, output: 40 },
+  { name: "GPT-6.3 Astra",             kind: "paid", idx: 64, cost: 5799.8, task: 6.130936, input: 8, output: 40 },
+  { name: "Gemini 4 Neon",             kind: "paid", idx: 62, cost: 7787.91, task: 6.444838, input: 3, output: 15 },
+  { name: "Gemini 4 Carbon",           kind: "paid", idx: 60, cost: 8239.69, task: 7.755546, input: 4, output: 20 },
+  { name: "Claude Opus 5.5",           kind: "paid", idx: 59, cost: 8909.67, task: 10.03641, input: 4, output: 20 },
+  { name: "GPT-6.2 Sol",               kind: "paid", idx: 57, cost: 1108.28, task: 1.01438, input: 2, output: 10 },
+  { name: "Claude Sonnet 5.5",         kind: "paid", idx: 55, cost: 7980.63, task: 10.020621, input: 2, output: 10 },
+  { name: "Gemini 4 Hydrogen",         kind: "paid", idx: 54, cost: 4085.72, task: 3.160159, input: 1.5, output: 7.5 },
+  { name: "GPT-6.1 Terra",             kind: "paid", idx: 51, cost: 972.34, task: 0.961108, input: 1, output: 5 },
+  { name: "MiniMax-M4",                kind: "paid", idx: 47, cost: 1271.94, task: 1.737276, input: 0.8, output: 3.1 },
+  { name: "Kimi K3.1 Pro",             kind: "open", idx: 47, cost: 3152.8, task: 3.6812, input: 2, output: 10 },
+  { name: "Muse Wonder",               kind: "paid", idx: 44, cost: 5414.45, task: 6.952036, input: 4, output: 20 },
+  { name: "Qwen4 Max",                 kind: "paid", idx: 43, cost: 2394.31, task: 3.268133, input: 1.5, output: 4.5 },
+  { name: "GLM-5.4",                   kind: "paid", idx: 42, cost: 3497.15, task: 5.082486, input: 1.4, output: 4.4 },
+  { name: "Muse Ember 1.1",            kind: "paid", idx: 41, cost: 73.72, task: 0.077273, input: 0.07, output: 0.35 },
+  { name: "Amazon Ergo",               kind: "open", idx: 38, cost: 1417.0, task: 1.674555, input: 1, output: 3 },
+  { name: "Claude Haiku 5.5",          kind: "paid", idx: 37, cost: 1256.6, task: 1.865188, input: 0.1, output: 0.5 },
+  { name: "Grok 4.7",                  kind: "paid", idx: 35, cost: 8743.93, task: 12.425369, input: 2, output: 6 },
+  { name: "Tencent Hy4",               kind: "open", idx: 35, cost: 1021.46, task: 1.031106, input: 0.834, output: 2.501 },
+  { name: "Ling 3.2 Flash",            kind: "open", idx: 33, cost: 480.56, task: 0.76273, input: 0.075, output: 0.22 },
+  { name: "DeepSeek V4.1 Flash 1017",  kind: "open", idx: 32, cost: 520.63, task: 0.602105, input: 0.3, output: 1.2 },
+  { name: "Inkling 2 Small",           kind: "open", idx: 31, cost: 791.81, task: 1.178428, input: 0.3, output: 1 },
+  { name: "GPT-6 Luna",                kind: "paid", idx: 28, cost: 165.93, task: 0.20377, input: 0.1, output: 0.5 },
+  { name: "Mistral Large 4",           kind: "open", idx: 26, cost: 1359.61, task: 2.061731, input: 0.7, output: 2.1 },
+  { name: "Qwen4 35B A3B",             kind: "open", idx: 25, cost: 356.09, task: 0.55232, input: 0.06, output: 0.36 },
+  { name: "Solar Mini 4.5",            kind: "paid", idx: 24, cost: 705.29, task: 1.016279, input: 0.1, output: 0.4 },
+  { name: "Beam 1.0",                  kind: "open", idx: 18, cost: 249.83, task: 0.284407, input: 0.4, output: 1.2 },
+  { name: "Nemotron 3.5 Super VL",     kind: "open", idx: 14, cost: 437.63, task: 0.508822, input: 0.15, output: 0.5 },
 ];
 MODELS.forEach(m => m.per = m.idx / m.task);
 
@@ -412,14 +375,14 @@ const tip = document.getElementById("tip"), holder = cvs.parentElement;
 let W = 0, H = 0, dpr = 1, filter = "all", mode = "index";
 let placed = [], hover = -1, intro = 0, introRAF = 0;
 const pad = { l: 78, r: 58, t: 52, b: 62 };
-// Domain brackets the live data (≈$0.043 gpt-oss-120b → ≈$2.48 Fable 5)
-// with just enough slack for the outermost labels to sit outside their dots.
-const X_MIN = 0.024, X_MAX = 3.6, lx = v => Math.log10(v);
-const XT = [0.05, 0.1, 0.2, 0.5, 1, 2, 3];
+// Domain brackets the live data ($0.077 to $26.54 a task) with enough slack
+// for the outermost labels to sit outside their dots.
+const X_MIN = 0.05, X_MAX = 70, lx = v => Math.log10(v);
+const XT = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
 
 function shown(m) { return filter === "all" || m.kind === filter; }
 function yDomain() {
-  if (mode === "index") return [20, 64];
+  if (mode === "index") return [10, 70];
   return [0, Math.max(...MODELS.filter(shown).map(m => m.per)) * 1.12];
 }
 function yVal(m) { return mode === "index" ? m.idx : m.per; }
@@ -463,9 +426,9 @@ function draw() {
   const cPg = css("--paid-glow"), cOg = css("--open-glow");
   const [ya, yb] = yDomain();
 
-  // quadrants (index mode): split at $0.60/task and index 48
+  // quadrants (index mode): split at $2/task and index 40
   if (mode === "index") {
-    const qx = sx(0.6), qy = sy(48);
+    const qx = sx(2), qy = sy(40);
     const top = sy(yDomain()[1]), bot = H - pad.b, right = W - pad.r;
     // ideal: capable & cheap (top-left) — strongest tint
     ctx.globalAlpha = .11; ctx.fillStyle = cOg;
@@ -482,7 +445,8 @@ function draw() {
     ctx.beginPath(); ctx.moveTo(qx, top); ctx.lineTo(qx, bot); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(pad.l, qy); ctx.lineTo(right, qy); ctx.stroke();
     ctx.setLineDash([]);
-    // corner labels
+    // corner labels (no room for them on a phone)
+    if (W >= 600) {
     ctx.font = "700 10px ui-sans-serif, system-ui, sans-serif";
     ctx.textBaseline = "top";
     ctx.fillStyle = cOpen; ctx.textAlign = "left";
@@ -493,13 +457,14 @@ function draw() {
     ctx.fillText("BUDGET / UTILITY", pad.l + 10, qy + 8);
     ctx.fillStyle = "#ff7a59"; ctx.textAlign = "right"; ctx.globalAlpha = .8;
     ctx.fillText("POOR VALUE", right - 10, qy + 8);
+    }
     ctx.globalAlpha = 1;
   }
 
   // grid + y labels
   ctx.textAlign = "right"; ctx.textBaseline = "middle";
   ctx.font = "12px ui-sans-serif, system-ui, sans-serif";
-  const yt = mode === "index" ? [20, 30, 40, 50, 60] : niceTicks(ya, yb);
+  const yt = mode === "index" ? [10, 20, 30, 40, 50, 60, 70] : niceTicks(ya, yb);
   for (const v of yt) {
     const y = sy(v);
     ctx.strokeStyle = cGrid; ctx.lineWidth = 1;
@@ -507,12 +472,12 @@ function draw() {
     ctx.fillStyle = cInk3; ctx.fillText(mode === "index" ? v : v.toFixed(0), pad.l - 11, y);
   }
   ctx.textAlign = "center"; ctx.textBaseline = "top";
-  for (const v of XT) { ctx.fillStyle = cInk3; ctx.fillText(fmtTick(v), sx(v), H - pad.b + 11); }
+  for (const v of (W < 600 ? [0.1, 1, 10] : XT)) { ctx.fillStyle = cInk3; ctx.fillText(fmtTick(v), sx(v), H - pad.b + 11); }
 
   // axis titles
   ctx.fillStyle = cInk3; ctx.font = "600 12px ui-sans-serif, system-ui, sans-serif";
   ctx.textAlign = "center"; ctx.textBaseline = "top";
-  ctx.fillText("Cost per Intelligence Index task — $  (log, lower is better)", (pad.l + W - pad.r) / 2, H - 20);
+  ctx.fillText(W < 600 ? "Cost per task, log scale" : "Cost per Intelligence Index task — $  (log, lower is better)", (pad.l + W - pad.r) / 2, H - 20);
   ctx.save(); ctx.translate(17, (pad.t + H - pad.b) / 2); ctx.rotate(-Math.PI / 2);
   ctx.textBaseline = "middle"; ctx.fillText(mode === "index" ? "Intelligence Index" : "Index points per task-$", 0, 0);
   ctx.restore();
@@ -620,7 +585,7 @@ function draw() {
       for (const dy of [14, -14, 22, -22, 30, -30, 40, -40])
         for (const [al, cx] of [["left", q.x + ring], ["right", q.x - ring]])
           push(al, cx, q.y + dy);
-    let chosen = cand[cand.length - 1];
+    let chosen = null;
     for (const c of cand) {
       const bx = c.align === "left" ? c.cx : c.align === "right" ? c.cx - twd : c.cx - twd / 2;
       const box = { x: bx - 2, y: c.cy - th / 2 - 1, w: twd + 4, h: th + 2 };
@@ -632,6 +597,10 @@ function draw() {
       if (box.x < pad.l - 2 || box.x + box.w > W - 4) continue;
       if (box.y < 6 || box.y + box.h > H - pad.b - 2) continue;
       if (!boxes.some(b => hit(box, b))) { chosen = c; boxes.push(box); break; }
+    }
+    if (!chosen) {
+      if (hover !== q.i) continue;
+      chosen = q.x > W / 2 ? { align: "right", cx: q.x - d, cy: q.y } : { align: "left", cx: q.x + d, cy: q.y };
     }
     ctx.globalAlpha = q.t;
     ctx.fillStyle = cInk;
