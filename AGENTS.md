@@ -1,5 +1,7 @@
 # Blog project instructions
 
+**Agent work split:** Codex CLI and Antigravity do the building, split by task complexity; Claude plans and reviews; any subagent or session starts on Sonnet and moves to Opus only for a complex task.
+
 This canonical workflow tells any compatible agent how to take a topic and produce a Medium draft ready for Hari to review and publish.
 
 **Read [`STANDARDS.md`](./STANDARDS.md) for the full HTML spec before writing any post.**
