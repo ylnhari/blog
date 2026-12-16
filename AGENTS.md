@@ -1,5 +1,7 @@
 # Blog project instructions
 
+> **Moved.** The published pages now live in the learning portal (https://ylnhari.github.io/learn/, repository `ylnhari/learn`): `learn/blog/`; write new posts there with `learn/docs/blog-workflow.md`. The HTML pages here are redirects only; do not add or edit content in this repository.
+
 **Agent work split:** Antigravity first, then Codex; spend Claude tokens only when all of those are out. When Antigravity runs out of quota on one Google account, Claude switches Antigravity to the next subscribed account itself and carries on without waiting: sign Antigravity out, start its Google sign-in, complete it in the browser profile already signed in to that account, approve, and continue the work. Move to Codex only after every subscribed Antigravity account is out. Antigravity and Codex build; Claude orchestrates and reviews. Any Claude session starts on Sonnet and moves to Opus only when the task needs it.
 
 This canonical workflow tells any compatible agent how to take a topic and produce a Medium draft ready for Hari to review and publish.
@@ -14,48 +16,6 @@ This canonical workflow tells any compatible agent how to take a topic and produ
 - That request never authorizes clicking Medium **Publish**. Hari publishes or separately confirms a publication action.
 - For tasks outside this end-to-end workflow, commits, pushes, imports, deployments, and publication require explicit user authorization.
 - Record a canonical Medium URL and `published` status only after Hari confirms the story is published.
-
----
-
-## Living artifacts
-
-**Re-check weekly; refresh on drift.**
-
-Most of this repo is frozen by design: a published post is a dated snapshot and
-must not be quietly rewritten. A few artifacts are the exception — they claim to
-describe *the present*, so leaving them alone is what makes them wrong.
-
-**Only the table below is in scope.** A post is a snapshot even when it is full of
-prices, specs or model names that have since moved — a standalone piece dated in
-the past is a record of what was true then, and silently updating its numbers
-falsifies it. If a post has gone materially wrong, that is a new post or a dated
-correction note, never an edit in place. Do not "helpfully" refresh a post because
-it contains live-looking figures.
-
-| Artifact | What goes stale | Upstream source |
-|---|---|---|
-| `posts/2026-07-13-open-source-vs-paid-frontier-llms/interactive.html` | The `MODELS` array: which models exist, their Intelligence Index, their evaluation cost. Also the lede/takeaway prose, which names the current leader and the frontier holders. | Artificial Analysis model pages (`artificialanalysis.ai/models/<slug>`) |
-
-**Refresh procedure**
-
-1. Re-fetch each model's page and read the Intelligence Index plus the published
-   "Cost to Run Artificial Analysis Intelligence Index". Cite the vendor's or
-   aggregator's own page — never a secondary write-up that reported it.
-2. Update `MODELS` (see that file's header comment — it documents the schema and
-   the one derivation rule). Add newly released models; drop any whose upstream
-   figure has disappeared, and footnote the omission rather than estimating.
-3. **Never mix vintages.** If the upstream rebases its scale, rederive every
-   point on the new basis instead of patching a few — the file's header explains
-   why and how this was hit on 2026-08-05.
-4. Update the prose whose *claim* the new data breaks. Refreshed numbers beside a
-   sentence naming the old leader is worse than no refresh at all.
-5. Adding models is a layout change: open the page and look at it. Label
-   placement, the intro animation, and the axis domain are all sized to the data.
-6. Nothing here publishes itself — pushing follows the approval gates above.
-
-When a post's body embeds a static chart of the same data, either refresh both or
-leave the post alone and let the interactive version carry the current numbers;
-never let the two disagree without saying which is current.
 
 ---
 

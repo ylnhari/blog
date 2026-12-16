@@ -1,3 +1,5 @@
+> **Moved** to https://ylnhari.github.io/learn/ (repository `ylnhari/learn`). Pages here redirect.
+
 # ylnhari's Blog
 
 > AI-assisted technical blog — posts are written by AI agents and published to Medium via GitHub Pages.
